@@ -2,11 +2,13 @@ use std::{cmp::Reverse, fmt::Display};
 
 use itertools::Itertools;
 
-pub fn parse(input: &str) -> Vec<i32> {
+type ItemId = i32;
+
+pub fn parse(input: &str) -> Vec<ItemId> {
     input.lines().map(|line| line.parse().unwrap()).collect()
 }
 
-pub fn part1(ids: &[i32]) -> impl Display {
+pub fn part1(ids: &[ItemId]) -> impl Display {
     ids.iter()
         .counts()
         .into_iter()
@@ -16,7 +18,7 @@ pub fn part1(ids: &[i32]) -> impl Display {
         .product::<i32>()
 }
 
-pub fn part2(ids: &[i32]) -> impl Display {
+pub fn part2(ids: &[ItemId]) -> impl Display {
     ids.iter()
         .counts()
         .into_iter()
