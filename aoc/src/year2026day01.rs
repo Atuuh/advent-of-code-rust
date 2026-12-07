@@ -1,6 +1,6 @@
-use std::{cmp::Reverse, fmt::Display};
+use std::{cmp::Reverse, fmt::Display, hash::Hash};
 
-use itertools::Itertools;
+use itertools::{Itertools, rev};
 
 type ItemId = i32;
 
@@ -9,23 +9,27 @@ pub fn parse(input: &str) -> Vec<ItemId> {
 }
 
 pub fn part1(ids: &[ItemId]) -> impl Display {
-    ids.iter()
-        .counts()
-        .into_iter()
-        .sorted_by_key(|&(_, count)| Reverse(count))
+    sorted_counts(ids)
         .take(3)
         .map(|(&id, _)| id)
         .product::<i32>()
 }
 
 pub fn part2(ids: &[ItemId]) -> impl Display {
-    ids.iter()
-        .counts()
-        .into_iter()
-        .sorted_by_key(|&(_, count)| count)
+    sorted_counts(ids)
+        .rev()
         .take(3)
         .map(|(&id, _)| id)
         .product::<i32>()
+}
+
+/// Counts occurances of each item in `items` giving a tuple of `(item, count)` sorted by decreasing count.
+fn sorted_counts<T: Eq + Hash + Ord>(items: &[T]) -> std::vec::IntoIter<(&T, usize)> {
+    items
+        .iter()
+        .counts()
+        .into_iter()
+        .sorted_by_key(|&(item, count)| (Reverse(count), item))
 }
 
 #[cfg(test)]
