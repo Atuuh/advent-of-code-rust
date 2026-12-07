@@ -21,7 +21,7 @@ pub fn parse(input: &str) -> Vec<Instruction> {
                     success_register: a.to_string(),
                     success_value: match b {
                         "inc" => c.parse().unwrap(),
-                        "dec" => c.parse::<i32>().unwrap() * -1,
+                        "dec" => -c.parse::<i32>().unwrap(),
                         _ => panic!("invalid operator"),
                     },
                 },
@@ -56,8 +56,8 @@ pub fn part1(instructions: &Vec<Instruction>) -> impl Display {
         }
     }
 
-    let result = registers.values().max().unwrap_or(&0).clone();
-    result
+    
+    *registers.values().max().unwrap_or(&0)
 }
 
 pub fn part2(instructions: &Vec<Instruction>) -> impl Display {

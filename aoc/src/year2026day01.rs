@@ -1,6 +1,6 @@
 use std::{cmp::Reverse, fmt::Display, hash::Hash};
 
-use itertools::{Itertools, rev};
+use itertools::Itertools;
 
 type ItemId = i32;
 

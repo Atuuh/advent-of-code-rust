@@ -6,8 +6,7 @@ use std::{
 pub fn parse(input: &str) -> Vec<u32> {
     input
         .split_whitespace()
-        .map(|x| x.parse::<u32>())
-        .flatten()
+        .flat_map(|x| x.parse::<u32>())
         .collect()
 }
 
@@ -42,11 +41,10 @@ fn redistribute_blocks(memory_banks: &mut Vec<u32>) {
         .enumerate()
         .rev()
         .max_by(|(_ix, x), (_iy, y)| x.cmp(y))
-        .unwrap()
-        .clone();
+        .unwrap();
 
-    let m_index = index.clone();
-    let m_max_value = max_value.clone();
+    let m_index = index;
+    let m_max_value = *max_value;
     memory_banks[m_index] = 0;
 
     for x in 1..m_max_value + 1 {

@@ -9,12 +9,12 @@ pub struct Group {
 impl Group {
     fn new(depth: u16) -> Group {
         Group {
-            depth: depth,
+            depth,
             garbage: 0,
         }
     }
 
-    fn add_garbage(&mut self) -> () {
+    fn add_garbage(&mut self) {
         self.garbage += 1;
     }
 }

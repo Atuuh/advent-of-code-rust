@@ -141,6 +141,19 @@ fn _get_side(value: u32, layer: u32) -> u32 {
     }
 }
 
+fn get_offset(value: u32, layer: u32) -> u32 {
+    let adjusted_value = i32::try_from(value - get_layer_max_value(layer - 1) - 1).unwrap();
+    let side_length = i32::try_from(layer * 2).unwrap();
+    let remainder = adjusted_value % side_length;
+    // layer - (remainder - (side_length / 2)).unsigned_abs()
+    let offset = side_length - remainder - 1;
+    offset.try_into().unwrap()
+}
+
+fn get_layer_max_value(layer: u32) -> u32 {
+    layer.mul(2).add(1).pow(2)
+}
+
 #[cfg(test)]
 mod tests {
     use crate::year2017day03::{
@@ -198,17 +211,4 @@ mod tests {
         assert_eq!(_get_side(8, 1), 3);
         assert_eq!(_get_side(9, 1), 3);
     }
-}
-
-fn get_offset(value: u32, layer: u32) -> u32 {
-    let adjusted_value = i32::try_from(value - get_layer_max_value(layer - 1) - 1).unwrap();
-    let side_length = i32::try_from(layer * 2).unwrap();
-    let remainder = adjusted_value % side_length;
-    // layer - (remainder - (side_length / 2)).unsigned_abs()
-    let offset = side_length - remainder - 1;
-    offset.try_into().unwrap()
-}
-
-fn get_layer_max_value(layer: u32) -> u32 {
-    layer.mul(2).add(1).pow(2)
 }

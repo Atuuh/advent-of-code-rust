@@ -1,4 +1,4 @@
-use std::{fmt::Display, io::Read, process::id};
+use std::{fmt::Display, io::Read};
 
 use itertools::Itertools;
 
@@ -30,8 +30,7 @@ fn knot_rope(rope: Vec<u8>, knot_lengths: &Vec<u8>) -> Vec<u8> {
         let infinite_rope = twisted_rope.iter().cycle();
         let rope_slice = infinite_rope
             .skip(current_position)
-            .take(*length as usize)
-            .map(|x| x.clone())
+            .take(*length as usize).copied()
             .collect::<Vec<u8>>();
         let reversed_rope_section = rope_slice.iter().rev();
 
@@ -53,7 +52,7 @@ fn condense_hash(sparse_hash: &Vec<u8>) -> Vec<u8> {
 }
 
 fn print_dense_hash(dense_hash: &Vec<u8>) -> String {
-    dense_hash.iter().map(|x| format!("{:02x}", x)).collect()
+    dense_hash.iter().map(|x| format!("{x:02x}")).collect()
 }
 
 #[cfg(test)]

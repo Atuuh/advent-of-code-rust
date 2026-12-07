@@ -8,7 +8,7 @@ pub fn parse(input: &str) -> Vec<i32> {
             let dir = match x {
                 "L" => -1,
                 "R" => 1,
-                _ => panic!("invalid input: {}", num),
+                _ => panic!("invalid input: {num}"),
             };
             let number = y.parse::<i32>().unwrap();
             dir * number

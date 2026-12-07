@@ -32,10 +32,10 @@ mod tests {
 
     #[test]
     fn test_is_password_super_valid() {
-        assert_eq!(is_passphrase_super_valid("abcde fghij"), true);
-        assert_eq!(is_passphrase_super_valid("abcde xyz ecdab"), false);
-        assert_eq!(is_passphrase_super_valid("a ab abc abd abf abj"), true);
-        assert_eq!(is_passphrase_super_valid("iiii oiii ooii oooi oooo"), true);
-        assert_eq!(is_passphrase_super_valid("oiii ioii iioi iiio"), false);
+        assert!(is_passphrase_super_valid("abcde fghij"));
+        assert!(!is_passphrase_super_valid("abcde xyz ecdab"));
+        assert!(is_passphrase_super_valid("a ab abc abd abf abj"));
+        assert!(is_passphrase_super_valid("iiii oiii ooii oooi oooo"));
+        assert!(!is_passphrase_super_valid("oiii ioii iioi iiio"));
     }
 }
