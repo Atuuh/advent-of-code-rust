@@ -12,7 +12,7 @@ pub fn solve(input: String) -> Result<String, AocError> {
     Ok(result.to_string())
 }
 
-fn is_passphrase_valid(input: &str) -> bool {
+fn _is_passphrase_valid(input: &str) -> bool {
     let words: Vec<&str> = input.split_whitespace().collect();
     words.len() == words.iter().unique().count()
 }

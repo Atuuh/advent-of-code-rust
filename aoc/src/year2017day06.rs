@@ -10,8 +10,8 @@ pub fn parse(input: &str) -> Vec<u32> {
         .collect()
 }
 
-pub fn part1(numbers: &Vec<u32>) -> impl Display {
-    let mut memory = numbers.clone();
+pub fn part1(numbers: &[u32]) -> impl Display {
+    let mut memory = numbers.to_vec();
     let mut visited = HashSet::new();
     let mut index = 0;
     while !visited.contains(&memory) {
@@ -22,8 +22,8 @@ pub fn part1(numbers: &Vec<u32>) -> impl Display {
     index
 }
 
-pub fn part2(numbers: &Vec<u32>) -> impl Display {
-    let mut memory = numbers.clone();
+pub fn part2(numbers: &[u32]) -> impl Display {
+    let mut memory = numbers.to_vec();
     let mut visited = HashMap::new();
     let mut index = 0;
     while !visited.contains_key(&memory) {
@@ -34,7 +34,7 @@ pub fn part2(numbers: &Vec<u32>) -> impl Display {
     index - visited[&memory]
 }
 
-fn redistribute_blocks(memory_banks: &mut Vec<u32>) {
+fn redistribute_blocks(memory_banks: &mut [u32]) {
     let length = memory_banks.len();
     let (index, max_value) = memory_banks
         .iter()

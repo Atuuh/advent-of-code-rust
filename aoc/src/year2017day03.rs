@@ -16,7 +16,7 @@ pub fn solve(input: String) -> Result<String, AocError> {
 
             let offset = get_offset(value, layer);
 
-            let result = layer + layer - offset;
+            let _result = layer + layer - offset;
 
             Ok(part_two(value).to_string())
         }
@@ -87,7 +87,7 @@ impl Position {
         Self { x, y }
     }
 
-    fn is_adjacent(self, other: Self) -> bool {
+    fn _is_adjacent(self, other: Self) -> bool {
         self.x.abs_diff(other.x) <= 1 && self.y.abs_diff(other.y) <= 1
     }
 }

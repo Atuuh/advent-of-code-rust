@@ -8,10 +8,7 @@ pub struct Group {
 
 impl Group {
     fn new(depth: u16) -> Group {
-        Group {
-            depth,
-            garbage: 0,
-        }
+        Group { depth, garbage: 0 }
     }
 
     fn add_garbage(&mut self) {
@@ -49,11 +46,11 @@ pub fn parse(input: &str) -> Vec<Group> {
     groups
 }
 
-pub fn part1(groups: &Vec<Group>) -> impl Display {
+pub fn part1(groups: &[Group]) -> impl Display {
     groups.iter().fold(0, |acc, group| acc + group.depth)
 }
 
-pub fn part2(groups: &Vec<Group>) -> impl Display {
+pub fn part2(groups: &[Group]) -> impl Display {
     groups.iter().fold(0, |acc, group| acc + group.garbage)
 }
 

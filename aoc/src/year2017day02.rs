@@ -16,7 +16,7 @@ pub fn solve(input: String) -> Result<String, AocError> {
     Ok(result.to_string())
 }
 
-fn get_min_max_distance(line: &[u32]) -> Option<u32> {
+fn _get_min_max_distance(line: &[u32]) -> Option<u32> {
     let minmax = line.iter().minmax().into_option();
     minmax.map(|(min, max)| max - min)
 }

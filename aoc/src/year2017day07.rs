@@ -3,30 +3,22 @@ use std::{collections::HashMap, fmt::Display};
 
 #[derive(Default, Clone)]
 struct Disc {
-    name: String,
-    weight: u32,
-}
-
-struct DiscWithChildren {
-    disc: Disc,
-    children: Vec<String>,
-}
-
-enum FDisc {
-    NoChildren(Disc),
-    Children(DiscWithChildren),
+    _name: String,
+    _weight: u32,
 }
 
 pub fn parse(input: &str) {
     let re = Regex::new(r"(?<name>\w+) \((?<weight>\w+)\)(?: -> (?<children>.*))?").unwrap();
 
-    let parsed = input.split("\n").map(|line| {
+    let _parsed = input.split("\n").map(|line| {
         let captures = re.captures(line).unwrap();
         let name = captures["names"].to_string();
         let weight: u32 = captures["weight"].parse().unwrap();
-        let children_string = captures.name("children");
 
-        Disc { name, weight }
+        Disc {
+            _name: name,
+            _weight: weight,
+        }
     });
 
     let names_and_data: Vec<_> = input
@@ -38,14 +30,14 @@ pub fn parse(input: &str) {
         .enumerate()
         .map(|(i, &(k, _))| (k, i))
         .collect();
-    let discs = vec![Disc::default(); disc_indices.len()];
+    let _discs = vec![Disc::default(); disc_indices.len()];
 }
 
-pub fn part1(numbers: &Vec<u32>) -> impl Display {
+pub fn part1(_numbers: &[u32]) -> impl Display {
     0
 }
 
-pub fn part2(numbers: &Vec<u32>) -> impl Display {
+pub fn part2(_numbers: &[u32]) -> impl Display {
     0
 }
 

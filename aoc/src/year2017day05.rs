@@ -24,7 +24,7 @@ fn steps_before_exits(moves: Vec<i32>, modify_offset_fn: fn(i32) -> i32) -> u32 
     }
 }
 
-fn always_increment(_offset: i32) -> i32 {
+fn _always_increment(_offset: i32) -> i32 {
     1
 }
 
