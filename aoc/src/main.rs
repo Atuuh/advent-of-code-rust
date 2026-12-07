@@ -17,13 +17,14 @@ pub mod year2017day09;
 pub mod year2017day10;
 pub mod year2025day01;
 pub mod year2026day01;
+pub mod year2026day02;
 
 fn main() {
     let year = 2026;
-    let day = 1;
+    let day = 2;
     let input_result = get_input(year, day).unwrap();
 
-    use crate::year2026day01::{parse, part1, part2};
+    use crate::year2026day02::{parse, part1, part2};
     let initial_time = Instant::now();
     let parsed_input = parse(input_result.as_str());
     let after_parsed_input = Instant::now();
