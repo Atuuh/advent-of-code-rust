@@ -75,6 +75,7 @@ solutions! {
     2026 => {
         1 => year2026day01,
         2 => year2026day02,
+        3 => year2026day03,
     },
 }
 
