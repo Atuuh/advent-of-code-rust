@@ -1,8 +1,10 @@
-use std::{fmt::Display, iter::once, todo};
+use std::{fmt::Display, iter::once};
 
-use crate::year2026day02::Waypoint::R;
+use itertools::Itertools;
 
-#[derive(Debug)]
+use crate::year2026day02::Waypoint::*;
+
+#[derive(Debug, PartialEq, Copy, Clone)]
 pub enum Waypoint {
     R,
     O,
@@ -39,8 +41,18 @@ pub fn part1(program: &[Waypoint]) -> impl Display {
         .fold(0, |acc, (prev, next)| acc + get_distance(prev, next))
 }
 
-pub fn part2(_: &[Waypoint]) -> impl Display {
-    "todo part 2"
+const PRIORITY: &[Waypoint] = &[R, V, B, G, Y, O];
+
+pub fn part2(program: &[Waypoint]) -> impl Display {
+    let rearranged_program: Vec<Waypoint> = program
+        .iter()
+        .sorted_by_key(|a| PRIORITY.iter().position(|b| *a == b))
+        .copied()
+        .collect();
+    once(&Waypoint::R)
+        .chain(rearranged_program.iter())
+        .zip(rearranged_program.iter())
+        .fold(0, |acc, (prev, next)| acc + get_distance(prev, next))
 }
 
 fn get_distance(from: &Waypoint, to: &Waypoint) -> usize {
@@ -66,7 +78,6 @@ fn get_index(waypoint: &Waypoint) -> usize {
 
 #[cfg(test)]
 mod tests {
-    use crate::year2026day02::Waypoint::*;
 
     use super::*;
 
@@ -79,7 +90,15 @@ mod tests {
     }
 
     #[test]
-    fn test_part2() {}
+    fn test_part2() {
+        assert_eq!(part2(&[R, Y, B, R, Y, B]).to_string(), "32");
+        assert_eq!(part2(&[V, R, V, B, V, G]).to_string(), "33");
+        assert_eq!(part2(&[G, R, O, O, V, Y, Y, O, Y, O]).to_string(), "55");
+        assert_eq!(
+            part2(&[R, O, Y, G, B, V, R, O, Y, G, B, V, R, O, Y, G, B, V]).to_string(),
+            "103"
+        );
+    }
 
     #[test]
     fn test_get_distance() {
