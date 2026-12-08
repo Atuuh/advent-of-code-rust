@@ -1,6 +1,6 @@
 use std::{fmt::Display, todo};
 
-pub fn parse(input: &str) -> Vec<i32> {
+pub fn parse(_input: &str) -> Vec<i32> {
     todo!("parse")
 }
 
