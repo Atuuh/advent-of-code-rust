@@ -1,4 +1,11 @@
-use std::{fmt::Display, todo};
+use core::panic;
+use std::{
+    cmp::max,
+    collections::{HashMap, HashSet},
+    convert::identity,
+    fmt::Display,
+    todo,
+};
 
 /*
     Looking at the puzzle and thinking how it might change for p2 I'm thinking it might
@@ -13,17 +20,98 @@ use std::{fmt::Display, todo};
     with all trees makes a square, thus satisfies the search criteria
 */
 
-pub fn parse(_input: &str) -> Vec<i32> {
-    todo!("parsing not done")
+type Point = (usize, usize);
+
+#[derive(Debug)]
+pub struct Map {
+    width: usize,
+    height: usize,
+    trees: HashSet<Point>,
+    gaps: HashSet<Point>,
 }
 
-pub fn part1(_: &[i32]) -> impl Display {
-    "part 1 not done"
+impl Map {
+    pub fn new(width: usize, height: usize) -> Map {
+        Map {
+            width,
+            height,
+            trees: HashSet::new(),
+            gaps: HashSet::new(),
+        }
+    }
 }
 
-pub fn part2(_: &[i32]) -> impl Display {
+pub fn parse(_input: &str) -> Map {
+    let height = _input.lines().count();
+    let width = _input.lines().next().unwrap().chars().count();
+    _input
+        .lines()
+        .enumerate()
+        .flat_map(|(y, line)| line.chars().enumerate().map(move |(x, item)| (x, y, item)))
+        .fold(Map::new(width, height), |mut map, (x, y, item)| {
+            match item {
+                '#' => map.trees.insert((x, y)),
+                '.' => map.gaps.insert((x, y)),
+                _ => panic!("invalid input char"),
+            };
+            map
+        })
+}
+
+pub fn part1(map: &Map) -> impl Display {
+    let all_masks = generate_masks(max(map.width, map.height) - 1);
+    let mut count = 0;
+    for tree in map.trees.iter() {
+        for mask in all_masks.iter() {
+            if apply_mask(tree, map, &mask) {
+                count += 1;
+            }
+        }
+    }
+    count
+}
+
+pub fn part2(map: &Map) -> impl Display {
     "part 2 not done"
 }
 
+type Mask = (Point, Point, Point);
+
+fn generate_masks(max_size: usize) -> Vec<Mask> {
+    (1..max_size).map(|i| ((0, i), (i, 0), (i, i))).collect()
+}
+
+fn apply_mask((xt, yt): &Point, map: &Map, mask: &Mask) -> bool {
+    let (a, b, c) = mask;
+    [a, b, c]
+        .iter()
+        .map(|(xp, yp)| map.trees.contains(&(xt + xp, yt + yp)))
+        .all(|b| b)
+}
+
 #[cfg(test)]
-mod tests {}
+mod tests {
+    use std::{assert_eq, collections::HashSet};
+
+    use crate::year2026day03::{Map, apply_mask, generate_masks};
+
+    fn get_map() -> Map {
+        Map {
+            width: 4,
+            height: 4,
+            trees: HashSet::from([(2, 2), (2, 4), (4, 2), (4, 4)]),
+            gaps: HashSet::new(),
+        }
+    }
+
+    #[test]
+    fn test_masks() {
+        assert_eq!(generate_masks(2), vec![])
+    }
+
+    #[test]
+    fn test_apply_mask() {
+        let mask = ((0, 2), (2, 0), (2, 2));
+        assert_eq!(apply_mask((2, 2), get_map(), mask), true);
+    }
+}
