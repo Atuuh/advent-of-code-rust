@@ -71,6 +71,18 @@ pub fn part1(map: &Map) -> impl Display {
     count
 }
 
+/*
+    Ok, rotated masks, this kinda played out well for us!
+    Now instead of just doing (0,i) (i,0) (i,i) we need to figure out the rotations too
+
+    For example, at 5x5 square we have the full mask list:
+        (4, 0) ( 0, 4) (4, 4)  - Default
+        (3, 1) (-1, 3) (2, 4) - Add (-1, 1) (-1, -1) (-2, 0)
+        (2, 2) (-2, 2) (0, 4) - Add (-1, 1) (-1, -1) (-2, 0)
+
+    We should only check <= 90 degrees rotation, as checking other trees will end up double counting
+*/
+
 pub fn part2(map: &Map) -> impl Display {
     "part 2 not done"
 }
@@ -79,6 +91,10 @@ type Mask = (Point, Point, Point);
 
 fn generate_masks(max_size: usize) -> Vec<Mask> {
     (1..max_size).map(|i| ((0, i), (i, 0), (i, i))).collect()
+}
+
+fn generate_rotated_masks(max_size: usize) -> Vec<Mask> {
+    (1..max_size).flat_map(|i| ()).collect()
 }
 
 fn apply_mask((xt, yt): &Point, map: &Map, mask: &Mask) -> bool {
